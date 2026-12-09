@@ -10,10 +10,15 @@ Optional:
     - not_before_date
     - tags
     - value
-    - value_key_vault_id (alternative to value - read from Key Vault instead)
-    - value_key_vault_secret_name (alternative to value - read from Key Vault instead)
+    - value_key_vault_id (with value_key_vault_secret_name, reads value from Key Vault instead)
+    - value_key_vault_secret_name (with value_key_vault_id, reads value from Key Vault instead)
     - value_wo
     - value_wo_version
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
     value_key_vault_secret_name = optional(string)
     value_wo                    = optional(string)
     value_wo_version            = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
